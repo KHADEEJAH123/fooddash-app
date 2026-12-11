@@ -1,11 +1,11 @@
 require('dotenv').config({ path: '../.env', override: true });
-
+const path = require('path');
 const { defineConfig } = require('@prisma/prisma7/config');
 
 module.exports = defineConfig({
-  schema: '../prisma/schema.prisma',
+  schema: path.resolve(__dirname, '../prisma/schema.prisma'),
   migrations: {
-    path: '../prisma/migrations',
+    path: path.resolve(__dirname, '../prisma/migrations'),
   },
   datasource: {
     url: process.env.DATABASE_URL,
