@@ -32,7 +32,7 @@ This plan converts the foundation spec into a sequence of concrete coding tasks.
   - [x] 3.3 Run `npx prisma db seed` and verify it completes without errors
   - [x] 3.4 Log the count of each seeded entity to the console (users, restaurants, food items, coupons, orders) so the output serves as a quick verification summary
 
-- [ ] 4. Backend Foundation
+- [x] 4. Backend Foundation
   _Requirements: AUTH-05_
   - [x] 4.1 Create `backend/src/config/database.js` exporting a Prisma client singleton with a graceful shutdown handler that calls `prisma.$disconnect()` on SIGINT and SIGTERM
   - [x] 4.2 Create `backend/src/utils/errors.js` defining an `AppError` class that extends `Error` with `statusCode`, `code`, `message`, and `details` fields
@@ -43,7 +43,7 @@ This plan converts the foundation spec into a sequence of concrete coding tasks.
   - [x] 4.7 Create `backend/src/routes/health.js` exposing GET /api/health, which calls `prisma.$queryRaw` SELECT 1 and returns `{status: "ok", timestamp, database: "connected"}`
   - [x] 4.8 Create `backend/src/app.js` wiring up the Express application: helmet, cors (with FRONTEND_URL allowlist), rate-limit (100 req/15 min), JSON body parser, all route modules, and the errorHandler as the last middleware
   - [x] 4.9 Create `backend/src/server.js` that imports `app` and starts listening on `process.env.PORT || 5000`, logging the port on startup
-  - [ ] 4.10 Write Jest + Supertest tests in `backend/tests/health.test.js`: verify GET /api/health returns 200 with `{status: "ok", database: "connected"}`; verify the global error handler returns `{success: false, error: {code, message}}` on a simulated 500
+  - [x] 4.10 Write Jest + Supertest tests in `backend/tests/health.test.js`: verify GET /api/health returns 200 with `{status: "ok", database: "connected"}`; verify the global error handler returns `{success: false, error: {code, message}}` on a simulated 500
 
 - [x] 5. Authentication Backend
   _Requirements: AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-06_

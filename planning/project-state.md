@@ -445,3 +445,235 @@ Expect: Chromium opens, navigates to FoodDash, screenshot shown in chat
   HTML report:     npx playwright show-report
   Full pipeline:   node qa/run-qa-pipeline.cjs
   All from D:\kiro with backend+frontend running first
+---
+## Session End Notes (2026-12-07 — Git + Render Deployment Setup)
+
+### Accomplished
+1. Initialized git repository at D:\kiro
+2. Staged all project files and created initial commit:
+   af7fb43 feat: complete FoodDash food delivery application with QA suite
+3. Pushed to GitHub: https://github.com/KHADEEJAH123/fooddash-app
+4. Created Render deployment files:
+   - render.yaml (Blueprint with backend + frontend + database)
+   - backend/Procfile
+   - frontend/.env.production
+   - docs/render-deployment-guide.md
+5. Updated frontend/src/api/client.js to read VITE_API_URL from env
+6. Updated backend/package.json with build script
+
+### What Remains for Deployment
+1. Go to https://render.com -> New -> Blueprint
+2. Connect GitHub repo: KHADEEJAH123/fooddash-app
+3. Render auto-detects render.yaml and creates 3 services:
+   - fooddash-db (PostgreSQL)
+   - fooddash-api (Express backend)
+   - fooddash-frontend (React static site)
+4. Set environment variables:
+   fooddash-api: FRONTEND_URL=https://fooddash-frontend.onrender.com
+   fooddash-api: DATABASE_URL=(copy from fooddash-db connection string)
+   fooddash-frontend: VITE_API_URL=https://fooddash-api.onrender.com
+5. Run migrations in Render Shell (fooddash-api service):
+   npx prisma7 migrate deploy --schema=../prisma/schema.prisma
+   node ../prisma/seed.cjs
+6. Test: https://fooddash-api.onrender.com/api/health
+
+### Files Modified/Created This Session
+- render.yaml (NEW)
+- backend/Procfile (NEW)
+- frontend/.env.production (NEW)
+- docs/render-deployment-guide.md (NEW)
+- frontend/src/api/client.js (UPDATED - reads VITE_API_URL)
+- backend/package.json (UPDATED - added build script)
+- .git/ (NEW - git repository initialized)
+
+### No Tests Run This Session
+- Last verified: 72/72 PASS
+
+### .env Security Check PASSED
+- backend/.env: last modified 2026-11-22  gitignored  NOT committed
+- .env (root): last modified 2026-11-22  gitignored  NOT committed
+- .env.example: last modified 2026-11-21  placeholders only  IS committed (safe)
+- Confirmed: git log shows .env files are NOT tracked
+
+### GitHub Repo
+https://github.com/KHADEEJAH123/fooddash-app
+Branch: main | Commit: af7fb43
+---
+## Session End Notes (2026-12-07 — Render Blueprint Fix)
+
+### Accomplished
+1. Fixed render.yaml Blueprint error: 'unknown type static'
+   Root cause: Render Blueprint does not support type:static
+   Fix: changed to type:web with startCommand: npx serve dist -l 3000
+2. Added serve package to frontend dependencies (npm install --save serve)
+3. Committed and pushed fix:
+   57aa268 fix: replace type:static with type:web using serve for Render Blueprint
+4. GitHub repo up to date: https://github.com/KHADEEJAH123/fooddash-app
+
+### Current Git State
+- Branch: main
+- Latest commit: 57aa268
+- Remote: https://github.com/KHADEEJAH123/fooddash-app.git
+- Status: clean (no uncommitted changes)
+
+### Render Deployment Status: IN PROGRESS
+- User needs to retry Blueprint on Render with updated render.yaml
+- Go to: https://render.com -> New -> Blueprint
+- Repo: https://github.com/KHADEEJAH123/fooddash-app
+- 3 services will be created: fooddash-api, fooddash-frontend, fooddash-db
+
+### After Render Deploys — Set These Env Vars
+  fooddash-api service:
+    FRONTEND_URL = https://fooddash-frontend.onrender.com
+    DATABASE_URL = (copy from fooddash-db internal connection string)
+  fooddash-frontend service:
+    VITE_API_URL = https://fooddash-api.onrender.com
+
+### After Env Vars Set — Run Migrations in Render Shell
+  npx prisma7 migrate deploy --schema=../prisma/schema.prisma
+  node ../prisma/seed.cjs
+
+### No Tests Run This Session
+- Last verified: 72/72 PASS
+
+### .env Security Check PASSED
+- backend/.env:  last modified 2026-11-22  gitignored  NOT in any commit
+- .env (root):   last modified 2026-11-22  gitignored  NOT in any commit
+- .env.example:  committed with placeholders only  SAFE
+- frontend/.env.production: committed with VITE_API_URL placeholder  SAFE (no secrets)
+---
+## Session End Notes (2026-12-07 — Render Shell Guide)
+
+### Accomplished
+- Explained where to find the Shell tab in Render dashboard
+- Path: dashboard.render.com -> fooddash-api -> Shell tab
+- Explained Shell only available after service is LIVE (green dot)
+- Provided alternative: add migrate command to Build Command if Shell not available on free tier
+
+### Render Deployment Next Steps
+1. Wait for fooddash-api status to show LIVE (green)
+2. Shell tab: run migrations and seed
+   npx prisma7 migrate deploy --schema=../prisma/schema.prisma
+   node ../prisma/seed.cjs
+3. If no Shell (free tier): update Build Command in Settings to include migrate
+4. Set env vars if not done: FRONTEND_URL and DATABASE_URL on api, VITE_API_URL on frontend
+5. Verify: https://fooddash-api.onrender.com/api/health
+
+### No Tests Run | No Files Modified | No .env Changed
+- Last test result: 72/72 PASS
+- backend/.env: 2026-11-22 gitignored untouched
+- .env (root):   2026-11-22 gitignored untouched
+- .env.example:  2026-11-21 placeholders only
+---
+## Session End Notes (2026-12-07 — Render Build Fixes)
+
+### Accomplished
+4 commits pushed to fix Render deployment errors:
+  322b950 - auto-link DB, install devDeps, run migrate on build
+  b59e2d3 - add DATABASE_URL to schema (later reverted)
+  c10bec2 - use npm run build/migrate (local prisma7 bin), skip .env in prod
+  57a816d - remove url from schema (Prisma7 reads it from config not schema)
+
+### Current State
+- Latest commit: 57a816d (pushed to GitHub)
+- Render: waiting for user to trigger Manual Deploy on fooddash-api
+- fooddash-db: CREATED (green)
+- fooddash-frontend: CREATED (green)
+- fooddash-api: FAILED on previous deploy, fix pushed
+
+### Root Causes Fixed
+1. prisma v8 CLI was running instead of prisma7 - fixed by using npm run scripts
+2. prisma7.config.js crashed loading ../.env in production - fixed with NODE_ENV guard
+3. url in schema.prisma rejected by Prisma7 - fixed by removing it (config reads it)
+
+### If Render Still Fails
+Check the new error in Render logs and report it next session
+
+### No Tests Run | .env Security PASSED
+- Last tests: 72/72 PASS
+- backend/.env: 2026-11-22 gitignored NOT committed
+- .env (root): 2026-11-22 gitignored NOT committed
+- .env.example: committed with placeholders only
+---
+## Session End Notes (2026-12-07 — Render Build FIXED)
+
+### Final Fix: Move prisma folder inside backend/
+- Commit: e68f7e3
+- Copied schema.prisma, migrations/, seed.cjs into backend/prisma/
+- Updated prisma7.config.js to use relative path prisma/ (not ../prisma/)
+- Updated package.json scripts to --schema=./prisma/schema.prisma
+- Tested locally: npm run build PASSES (prisma7 generate finds @prisma/client)
+- Pushed to GitHub
+
+### Render Status: Deploy latest commit e68f7e3
+- Go to: Render dashboard -> fooddash-api -> Manual Deploy -> Deploy latest commit
+
+### After Successful Deploy
+- Run seed in Render Shell: node prisma/seed.cjs
+- Or add to build: npm run build && npm run db:migrate:deploy && node prisma/seed.cjs
+
+### .env Security PASSED | No Tests Run (last: 72/72)
+---
+## Session End (Hook Triggered)
+**Date:** 2026-12-07
+
+### In-Progress Tasks at Session End
+None — task list is empty. Task 4.10 was marked completed, which auto-completed Task 4 (Backend Foundation).
+
+### What Was Accomplished This Session
+1. Git repo initialized and pushed to: https://github.com/KHADEEJAH123/fooddash-app
+2. render.yaml created for Render Blueprint deployment
+3. Fixed 5 Render build failures iteratively:
+   - type:static not supported -> changed to type:web with serve
+   - prisma v8 CLI ran instead of prisma7 -> used npm run scripts
+   - prisma7.config.js crashed loading ../.env in prod -> NODE_ENV guard added
+   - url in datasource rejected by Prisma7 -> removed from schema
+   - @prisma/client not found across directories -> moved prisma/ inside backend/
+4. Local build confirmed PASSING: prisma7 generate finds @prisma/client correctly
+5. Latest commit pushed: e68f7e3
+
+### What Remains
+- Render: deploy commit e68f7e3 on fooddash-api (Manual Deploy -> Deploy latest commit)
+- After deploy: run seed in Render Shell: node prisma/seed.cjs
+- Verify: https://fooddash-api.onrender.com/api/health
+- Verify: https://fooddash-frontend.onrender.com
+
+### Files Modified This Session
+- render.yaml (new + multiple fixes)
+- backend/prisma/schema.prisma (NEW - moved from root prisma/)
+- backend/prisma/migrations/ (NEW - copied from root prisma/)
+- backend/prisma/seed.cjs (NEW - copied + fixed imports)
+- backend/prisma7.config.js (updated paths + NODE_ENV guard)
+- backend/package.json (schema paths updated to ./prisma/)
+- backend/src/config/database.js (dotenv made conditional)
+- frontend/package.json (serve added)
+- frontend/src/api/client.js (reads VITE_API_URL from env)
+- frontend/.env.production (new - placeholder VITE_API_URL)
+- docs/render-deployment-guide.md (new)
+
+### Tests Run This Session
+None. Last verified result: 72/72 PASS (previous session)
+
+### .env Security Check PASSED
+- backend/.env: last modified 2026-11-22, gitignored, NOT in any commit
+- .env (root): last modified 2026-11-22, gitignored, NOT in any commit
+- .env.example: committed with placeholder values only
+- frontend/.env.production: committed with VITE_API_URL placeholder (no secrets)
+---
+## Session End (2026-12-07 — Production Playwright Testing)
+
+### Accomplished
+1. Created playwright.render.api.config.cjs (tests against Render API)
+2. Created playwright.render.config.cjs (tests against Render frontend, slowMo=800ms)
+3. Created e2e/production-smoke.spec.cjs (4 smoke tests for live Render)
+4. Pushed commit 9bad231
+
+### No In-Progress Tasks | No .env Modified (last: 2026-11-22) | No Tests Run
+
+### Production Test Commands
+  Smoke:    npx playwright test e2e/production-smoke.spec.cjs --config=playwright.render.api.config.cjs
+  UI:       npx playwright test e2e/pom-auth.spec.cjs --config=playwright.render.config.cjs
+  Report:   npx playwright show-report
+
+### IMPORTANT: Wake Render first
+  Open https://fooddash-api.onrender.com/api/health in browser and wait (up to 60s)
