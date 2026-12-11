@@ -1,9 +1,9 @@
-const { PrismaClient } = require('../backend/node_modules/.prisma/client');
-const { PrismaPg } = require('../backend/node_modules/@prisma/adapter-pg');
-const { Pool } = require('../backend/node_modules/pg');
-const bcrypt = require('../backend/node_modules/bcryptjs');
+const { PrismaClient } = require('@prisma/client');
+const { PrismaPg } = require('@prisma/adapter-pg');
+const { Pool } = require('pg');
+const bcrypt = require('bcryptjs');
 
-require('../backend/node_modules/dotenv').config({ path: '../.env', override: true });
+if (process.env.NODE_ENV !== 'production') { require('dotenv').config({ path: '../.env', override: true }); };
 
 const connectionString = process.env.DATABASE_URL;
 const pool = new Pool({ connectionString });
@@ -11,7 +11,7 @@ const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  console.log('🌱 Seeding database with expanded data...');
+  console.log('ðŸŒ± Seeding database with expanded data...');
 
   // Clear in FK order
   await prisma.review.deleteMany();
@@ -36,12 +36,12 @@ async function main() {
 
   const hash = async (pw) => bcrypt.hash(pw, 10);
 
-  // ── Super Admin ───────────────────────────────────────────────
+  // â”€â”€ Super Admin â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await prisma.user.create({
     data: { email: 'admin@foodapp.com', passwordHash: await hash('Admin@123'), firstName: 'Super', lastName: 'Admin', phone: '5550000001', role: 'SUPER_ADMIN' }
   });
 
-  // ── Restaurant helper ─────────────────────────────────────────
+  // â”€â”€ Restaurant helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function createRestaurant({ adminEmail, adminFirstName, adminLastName, adminPhone, restaurant, categories }) {
     const admin = await prisma.user.create({
       data: { email: adminEmail, passwordHash: await hash('Restaurant@123'), firstName: adminFirstName, lastName: adminLastName, phone: adminPhone, role: 'RESTAURANT_ADMIN' }
@@ -58,7 +58,7 @@ async function main() {
     return r;
   }
 
-  // ── Restaurant 1: Burger Palace ───────────────────────────────
+  // â”€â”€ Restaurant 1: Burger Palace â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await createRestaurant({
     adminEmail: 'owner@burgerpalace.com', adminFirstName: 'John', adminLastName: 'Burger', adminPhone: '5551001001',
     restaurant: { name: 'Burger Palace', description: 'Home of the legendary smash burger. Fresh, never frozen, always delicious.', cuisineType: 'American', imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800', address: '123 Main Street', city: 'Springfield', phone: '5551001001', email: 'info@burgerpalace.com', isActive: true, isApproved: true, openingTime: '10:00', closingTime: '22:00', minOrderAmount: 10.00 },
@@ -66,8 +66,8 @@ async function main() {
       { name: 'Signature Burgers', sortOrder: 1, items: [
         { name: 'Classic Smash Burger', description: 'Double smashed patty, American cheese, pickles, house sauce', price: 12.99, imageUrl: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400' },
         { name: 'BBQ Bacon Burger', description: 'Beef patty, crispy bacon, cheddar, smoky BBQ sauce, coleslaw', price: 14.99, imageUrl: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400' },
-        { name: 'Mushroom Swiss Burger', description: 'Beef patty, sautéed mushrooms, Swiss cheese, garlic aioli', price: 13.99 },
-        { name: 'Spicy Jalapeño Burger', description: 'Double patty, pepper jack cheese, fresh jalapeños, chipotle mayo', price: 13.99 },
+        { name: 'Mushroom Swiss Burger', description: 'Beef patty, sautÃ©ed mushrooms, Swiss cheese, garlic aioli', price: 13.99 },
+        { name: 'Spicy JalapeÃ±o Burger', description: 'Double patty, pepper jack cheese, fresh jalapeÃ±os, chipotle mayo', price: 13.99 },
         { name: 'Crispy Chicken Sandwich', description: 'Buttermilk fried chicken, pickles, honey mustard on brioche', price: 11.99 },
         { name: 'Veggie Smash Burger', description: 'Plant-based patty, avocado, tomato, lettuce, vegan sauce', price: 12.49 },
       ]},
@@ -86,7 +86,7 @@ async function main() {
     ]
   });
 
-  // ── Restaurant 2: Sushi Garden ────────────────────────────────
+  // â”€â”€ Restaurant 2: Sushi Garden â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await createRestaurant({
     adminEmail: 'owner@sushigarden.com', adminFirstName: 'Yuki', adminLastName: 'Tanaka', adminPhone: '5551002002',
     restaurant: { name: 'Sushi Garden', description: 'Authentic Japanese cuisine crafted with the freshest premium ingredients.', cuisineType: 'Japanese', imageUrl: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800', address: '456 Oak Avenue', city: 'Springfield', phone: '5551002002', email: 'info@sushigarden.com', isActive: true, isApproved: true, openingTime: '11:00', closingTime: '21:30', minOrderAmount: 15.00 },
@@ -115,7 +115,7 @@ async function main() {
     ]
   });
 
-  // ── Restaurant 3: Bella Italia ────────────────────────────────
+  // â”€â”€ Restaurant 3: Bella Italia â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await createRestaurant({
     adminEmail: 'owner@bellaitalia.com', adminFirstName: 'Marco', adminLastName: 'Rossi', adminPhone: '5551003003',
     restaurant: { name: 'Bella Italia', description: 'Authentic Italian classics made with imported ingredients and generations of love.', cuisineType: 'Italian', imageUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800', address: '789 Vine Street', city: 'Springfield', phone: '5551003003', email: 'info@bellaitalia.com', isActive: true, isApproved: true, openingTime: '11:30', closingTime: '22:30', minOrderAmount: 15.00 },
@@ -131,7 +131,7 @@ async function main() {
         { name: 'Spaghetti Carbonara', description: 'Spaghetti, guanciale, egg yolk, Pecorino Romano, black pepper', price: 16.99, imageUrl: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400' },
         { name: 'Penne Arrabbiata', description: 'Penne with spicy tomato sauce, garlic, fresh basil', price: 13.99 },
         { name: 'Fettuccine Alfredo', description: 'Fresh fettuccine, Parmigiano-Reggiano cream sauce', price: 15.99 },
-        { name: 'Lasagna al Forno', description: 'Classic baked lasagna with Bolognese and béchamel', price: 17.99 },
+        { name: 'Lasagna al Forno', description: 'Classic baked lasagna with Bolognese and bÃ©chamel', price: 17.99 },
         { name: 'Rigatoni Amatriciana', description: 'Rigatoni, guanciale, tomato, Pecorino, black pepper', price: 15.49 },
       ]},
       { name: 'Starters & Desserts', sortOrder: 3, items: [
@@ -143,7 +143,7 @@ async function main() {
     ]
   });
 
-  // ── Restaurant 4: Spice Route ─────────────────────────────────
+  // â”€â”€ Restaurant 4: Spice Route â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await createRestaurant({
     adminEmail: 'owner@spiceroute.com', adminFirstName: 'Priya', adminLastName: 'Sharma', adminPhone: '5551004004',
     restaurant: { name: 'Spice Route', description: 'Bold Indian flavours cooked with aromatic spices and traditional recipes.', cuisineType: 'Indian', imageUrl: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800', address: '321 Curry Lane', city: 'Springfield', phone: '5551004004', email: 'info@spiceroute.com', isActive: true, isApproved: true, openingTime: '12:00', closingTime: '22:00', minOrderAmount: 12.00 },
@@ -171,7 +171,7 @@ async function main() {
     ]
   });
 
-  // ── Restaurant 5: Dragon Palace ───────────────────────────────
+  // â”€â”€ Restaurant 5: Dragon Palace â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await createRestaurant({
     adminEmail: 'owner@dragonpalace.com', adminFirstName: 'Wei', adminLastName: 'Chen', adminPhone: '5551005005',
     restaurant: { name: 'Dragon Palace', description: 'Authentic Chinese dim sum and wok cuisine straight from Hong Kong.', cuisineType: 'Chinese', imageUrl: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800', address: '555 Lotus Boulevard', city: 'Springfield', phone: '5551005005', email: 'info@dragonpalace.com', isActive: true, isApproved: true, openingTime: '10:30', closingTime: '21:30', minOrderAmount: 12.00 },
@@ -200,7 +200,7 @@ async function main() {
     ]
   });
 
-  // ── Customers ─────────────────────────────────────────────────
+  // â”€â”€ Customers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const customers = [];
   for (const [i, [fn, ln, ph]] of [['Alice','Johnson','5550001001'],['Bob','Smith','5550001002'],['Carol','Williams','5550001003'],['David','Brown','5550001004']].entries()) {
     const u = await prisma.user.create({
@@ -210,7 +210,7 @@ async function main() {
     customers.push({ user: u, profile: cp });
   }
 
-  // ── Addresses ─────────────────────────────────────────────────
+  // â”€â”€ Addresses â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await prisma.deliveryAddress.createMany({
     data: [
       { customerId: customers[0].profile.id, label: 'Home', street: '789 Elm Street', city: 'Springfield', state: 'IL', zipCode: '62701', isDefault: true },
@@ -225,14 +225,14 @@ async function main() {
   const a1 = await prisma.deliveryAddress.findFirst({ where: { customerId: customers[0].profile.id, isDefault: true } });
   await prisma.customerProfile.update({ where: { id: customers[0].profile.id }, data: { defaultAddressId: a1.id } });
 
-  // ── Riders ────────────────────────────────────────────────────
+  // â”€â”€ Riders â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   for (const [fn, ln, ph, vt, lic] of [['Carlos','Rivera','5550002001','Motorcycle','MC-001-SPR'],['Diana','Lee','5550002002','Bicycle','BC-002-SPR'],['Ahmed','Hassan','5550002003','Scooter','SC-003-SPR']]) {
     await prisma.user.create({
       data: { email: `${fn.toLowerCase()}@rider.com`, passwordHash: await hash('Rider@123'), firstName: fn, lastName: ln, phone: ph, role: 'RIDER', riderProfile: { create: { vehicleType: vt, licenseNumber: lic, isAvailable: true } } }
     });
   }
 
-  // ── Coupons ───────────────────────────────────────────────────
+  // â”€â”€ Coupons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await prisma.coupon.createMany({
     data: [
       { code: 'SAVE10', type: 'PERCENTAGE', value: 10.00, minOrderAmount: 15.00, maxUses: 500, isActive: true },
@@ -243,7 +243,7 @@ async function main() {
     ]
   });
 
-  // ── Platform Settings ─────────────────────────────────────────
+  // â”€â”€ Platform Settings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   await prisma.platformSetting.createMany({
     data: [
       { key: 'delivery_fee', value: '2.99' },
@@ -256,7 +256,7 @@ async function main() {
   });
   await prisma.taxConfiguration.create({ data: { rate: 0.10, isActive: true } });
 
-  // ── Sample Orders ─────────────────────────────────────────────
+  // â”€â”€ Sample Orders â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const restaurants = await prisma.restaurant.findMany({ include: { items: { take: 2 } } });
   const addr1 = await prisma.deliveryAddress.findFirst({ where: { customerId: customers[0].profile.id } });
   const rider1 = await prisma.riderProfile.findFirst();
@@ -334,8 +334,8 @@ async function main() {
     customers: await prisma.customerProfile.count(),
   };
 
-  console.log('✅ Seed complete:', counts);
-  console.log('\n📋 Demo credentials:');
+  console.log('âœ… Seed complete:', counts);
+  console.log('\nðŸ“‹ Demo credentials:');
   console.log('  Super Admin:     admin@foodapp.com         / Admin@123');
   console.log('  Customer 1:      customer1@test.com        / Customer@123');
   console.log('  Customer 2:      customer2@test.com        / Customer@123');
@@ -349,7 +349,7 @@ async function main() {
   console.log('  Rider Carlos:    carlos@rider.com          / Rider@123');
   console.log('  Rider Diana:     diana@rider.com           / Rider@123');
   console.log('  Rider Ahmed:     ahmed@rider.com           / Rider@123');
-  console.log('\n🎫 Coupons: SAVE10, FLAT5, WELCOME20, DINNER15, FREEDELIVERY');
+  console.log('\nðŸŽ« Coupons: SAVE10, FLAT5, WELCOME20, DINNER15, FREEDELIVERY');
 }
 
 main().catch(e => { console.error(e); process.exit(1); }).finally(() => { pool.end(); });
