@@ -1,0 +1,23 @@
+{
+  "name": "fooddash",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.cjs",
+    "db:validate": "prisma validate",
+    "contract:emit": "prisma contract emit",
+    "test:e2e": "playwright test --config=playwright.config.cjs",
+    "test:e2e:ui": "playwright test --ui --config=playwright.config.cjs",
+    "test:api": "playwright test e2e/api.spec.cjs e2e/smoke.spec.cjs --config=playwright.api.config.cjs"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.86",
+    "@playwright/test": "^1.65.1"
+  }
+}

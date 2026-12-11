@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Stop Check",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "The session is ending. Before stopping, perform these final checks:\n\n1. Read `planning/project-state.md` and identify any tasks that were marked 'In Progress' during this session but not yet completed.\n2. If any in-progress tasks were left incomplete, write a brief summary to `planning/project-state.md` under a 'Session End Notes' section describing:\n   - What was accomplished\n   - What remains to do\n   - Any blockers encountered\n   - Files that were modified and may need review\n3. If tests were run during this session, record the final test status (pass/fail count, coverage percentage).\n4. Confirm that no `.env` file with real secrets was created or modified outside of `.env.example`.\n\nThis ensures the next session can pick up exactly where this one left off."
+      }
+    }
+  ]
+}

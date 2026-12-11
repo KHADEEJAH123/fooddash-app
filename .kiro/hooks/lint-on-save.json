@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint Backend on Save",
+      "trigger": "PostFileSave",
+      "matcher": "backend/src/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "cd D:/kiro/backend && npx eslint \"$KIRO_FILE\" --max-warnings=0 2>&1 | tail -20"
+      }
+    },
+    {
+      "name": "Lint Frontend on Save",
+      "trigger": "PostFileSave",
+      "matcher": "frontend/src/.*\\.(js|jsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd D:/kiro/frontend && npx eslint \"$KIRO_FILE\" --max-warnings=0 2>&1 | tail -20"
+      }
+    }
+  ]
+}

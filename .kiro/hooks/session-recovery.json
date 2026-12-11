@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Session Recovery",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "node -e \"const fs = require('fs'); const path = 'D:/kiro/planning/project-state.md'; if (fs.existsSync(path)) { const content = fs.readFileSync(path, 'utf8'); const inProgress = content.match(/In Progress/g) || []; const completed = content.match(/Completed/g) || []; console.log(JSON.stringify({ projectState: 'loaded', inProgressTasks: inProgress.length, completedTasks: completed.length, message: 'Project state loaded. Review planning/project-state.md for current progress.' })); } else { console.log(JSON.stringify({ projectState: 'not_found', message: 'planning/project-state.md not found. This may be a new session.' })); }\""
+      }
+    }
+  ]
+}

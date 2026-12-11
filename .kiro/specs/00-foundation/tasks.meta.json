@@ -1,0 +1,1186 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the `backend/` directory and run `npm init -y` inside it, then install production dependencies: `express prisma @prisma/client zod bcryptjs jsonwebtoken cors helmet express-rate-limit dotenv uuid`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795270999513
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271017472
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271659884
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271680889
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271842138
+      }
+    ],
+    "1.2 Install backend dev dependencies: `jest supertest @types/jest babel-jest @babel/core @babel/preset-env nodemon`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795270999732
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271021379
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271666699
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271845645
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271937914
+      }
+    ],
+    "1.3 Scaffold the frontend by running `npm create vite@latest frontend -- --template react`, then install: `tailwindcss @tailwindcss/vite axios react-router-dom react-hot-toast lucide-react recharts`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795270999786
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271024693
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271670951
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271849361
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271934759
+      }
+    ],
+    "1.4 Configure Tailwind CSS: create `frontend/tailwind.config.js` with content paths covering `./src/**/*.{js,jsx}`, and add the Tailwind directives (`@tailwind base`, `@tailwind components`, `@tailwind utilities`) to `frontend/src/index.css`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795270999847
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271028636
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271674903
+      },
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271945430
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273292310
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273392668
+      }
+    ],
+    "1.5 Create the backend folder structure: `backend/src/routes/`, `backend/src/controllers/`, `backend/src/services/`, `backend/src/middleware/`, `backend/src/config/`, `backend/src/utils/`, `backend/tests/`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795270999917
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273396969
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273401027
+      }
+    ],
+    "1.6 Create `backend/.babelrc` to enable Jest ES module support: `{\"presets\": [[\"@babel/preset-env\", {\"targets\": {\"node\": \"current\"}}]]}`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795270999992
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273405673
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273410458
+      }
+    ],
+    "1.7 Add Jest configuration to `backend/package.json` under a `\"jest\"` key with `\"testEnvironment\": \"node\"`, and add the script `\"test\": \"jest --forceExit\"`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000092
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273415393
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273420624
+      }
+    ],
+    "1.8 Create `backend/.env.example` containing PORT=5000, DATABASE_URL, DATABASE_URL_TEST, JWT_SECRET, JWT_REFRESH_SECRET, FRONTEND_URL=http://localhost:3000, then copy it to `backend/.env` and fill in local values": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000158
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273424498
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273430979
+      }
+    ],
+    "1.9 Create a root `.gitignore` covering `node_modules`, `.env`, `dist`, `.DS_Store`, and `coverage`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000260
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273435221
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273441339
+      }
+    ],
+    "2.1 Create `prisma/schema.prisma` with the complete schema from the design document — all enums (Role, OrderStatus, PaymentMethod, PaymentStatus, CouponType) and all 19 models (User, CustomerProfile, RestaurantAdminProfile, RiderProfile, Restaurant, FoodCategory, FoodItem, DeliveryAddress, Cart, CartItem, Order, OrderItem, Payment, DeliveryAssignment, Coupon, CouponUsage, Review, TaxConfiguration, PlatformSetting) exactly as specified in design.md": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000318
+      },
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273446621
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795287347688
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291665620
+      }
+    ],
+    "2.2 Run `npx prisma init --datasource-provider postgresql` from the project root to generate the Prisma config, then replace the generated schema with the full schema written in 2.1": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000393
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291668905
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291672303
+      }
+    ],
+    "2.3 Run `npx prisma migrate dev --name init` to create and apply the initial migration": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000476
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291675303
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291678528
+      }
+    ],
+    "2.4 Verify the migration succeeded by running `npx prisma studio` momentarily and confirming all 19 tables are present": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000576
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291681839
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291684990
+      }
+    ],
+    "3.1 Create `prisma/seed.js` with realistic seed data: 1 Super Admin (admin@foodapp.com / Admin@123), 2 Restaurant Admins each linked to a restaurant, Restaurant 1 \"Burger Palace\" (American cuisine, approved), Restaurant 2 \"Sushi Garden\" (Japanese cuisine, approved), 5 food categories and 12 food items spread across both restaurants, 2 Customers (customer1@test.com / Customer@123, customer2@test.com / Customer@123), 3 delivery addresses per customer, 2 Riders (rider1@test.com / Rider@123, rider2@test.com / Rider@123), 3 Coupons (SAVE10 — 10% off with $15 minimum, FLAT5 — $5 off with $20 minimum, WELCOME20 — 20% off with no minimum), 2 sample orders, and platform settings records": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000685
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291689975
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291693932
+      }
+    ],
+    "3.2 Add the seed script reference to `package.json` under the `\"prisma\"` key: `\"seed\": \"node prisma/seed.js\"`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000792
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291697386
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291700394
+      }
+    ],
+    "3.3 Run `npx prisma db seed` and verify it completes without errors": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000862
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291703514
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291706736
+      }
+    ],
+    "3.4 Log the count of each seeded entity to the console (users, restaurants, food items, coupons, orders) so the output serves as a quick verification summary": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000915
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291710223
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291713613
+      }
+    ],
+    "4.1 Create `backend/src/config/database.js` exporting a Prisma client singleton with a graceful shutdown handler that calls `prisma.$disconnect()` on SIGINT and SIGTERM": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271000963
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795292019382
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795292956428
+      }
+    ],
+    "4.2 Create `backend/src/utils/errors.js` defining an `AppError` class that extends `Error` with `statusCode`, `code`, `message`, and `details` fields": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001030
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795293107261
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795295117848
+      }
+    ],
+    "4.3 Create `backend/src/utils/response.js` exporting `sendSuccess(res, data, statusCode=200)` and `sendError(res, error)` helpers that produce the standard envelope shapes `{success: true, data}` and `{success: false, error: {code, message, details}}`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001117
+      },
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795295131454
+      },
+      {
+        "executionId": "770e6c6f-be59-4791-96d0-9f7cfe390d3c",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795296018610
+      }
+    ],
+    "4.4 Create `backend/src/utils/pricing.js` exporting `calculateDiscount(coupon, subtotal)` and `calculateOrderTotals(subtotal, discountAmount)`, with constants TAX_RATE=0.10, DELIVERY_FEE=2.99, FREE_DELIVERY_THRESHOLD=30.00, and MIN_ORDER=10.00": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001211
+      },
+      {
+        "executionId": "770e6c6f-be59-4791-96d0-9f7cfe390d3c",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795296455868
+      },
+      {
+        "executionId": "770e6c6f-be59-4791-96d0-9f7cfe390d3c",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795296580141
+      }
+    ],
+    "4.5 Create `backend/src/middleware/errorHandler.js` as a global Express error handler that maps `AppError` instances and Prisma errors to the standard response shape; log the full stack trace only in development": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001332
+      },
+      {
+        "executionId": "ab21b2cd-b854-4423-804d-cda5fe29d9bf",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795296687176
+      },
+      {
+        "executionId": "f5b119ff-8ce0-47b9-a3c8-ade5f9e8a648",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795346335422
+      },
+      {
+        "executionId": "9b9b0852-5fbf-48af-909f-3e35af1a4331",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796568763769
+      }
+    ],
+    "4.6 Create `backend/src/middleware/validate.js` exporting a `validate(schema)` middleware factory that calls `schema.safeParse(req.body)` and returns a 400 `VALIDATION_ERROR` with field details on failure": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001444
+      },
+      {
+        "executionId": "9b9b0852-5fbf-48af-909f-3e35af1a4331",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796569134694
+      },
+      {
+        "executionId": "9b9b0852-5fbf-48af-909f-3e35af1a4331",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796573126280
+      }
+    ],
+    "4.7 Create `backend/src/routes/health.js` exposing GET /api/health, which calls `prisma.$queryRaw` SELECT 1 and returns `{status: \"ok\", timestamp, database: \"connected\"}`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001544
+      },
+      {
+        "executionId": "9717af82-a078-4156-a474-df857f9aef19",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796574233345
+      },
+      {
+        "executionId": "c6a7af62-1706-415e-9d79-c56a6619d784",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796903551439
+      }
+    ],
+    "4.8 Create `backend/src/app.js` wiring up the Express application: helmet, cors (with FRONTEND_URL allowlist), rate-limit (100 req/15 min), JSON body parser, all route modules, and the errorHandler as the last middleware": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001655
+      },
+      {
+        "executionId": "c6a7af62-1706-415e-9d79-c56a6619d784",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796903905708
+      },
+      {
+        "executionId": "c6a7af62-1706-415e-9d79-c56a6619d784",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796904900273
+      }
+    ],
+    "4.9 Create `backend/src/server.js` that imports `app` and starts listening on `process.env.PORT || 5000`, logging the port on startup": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001752
+      },
+      {
+        "executionId": "e2c918f9-b484-4d32-b707-773b0632fc82",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796987710098
+      },
+      {
+        "executionId": "e2c918f9-b484-4d32-b707-773b0632fc82",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796987811089
+      }
+    ],
+    "4.10 Write Jest + Supertest tests in `backend/tests/health.test.js`: verify GET /api/health returns 200 with `{status: \"ok\", database: \"connected\"}`; verify the global error handler returns `{success: false, error: {code, message}}` on a simulated 500": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001861
+      },
+      {
+        "executionId": "e2c918f9-b484-4d32-b707-773b0632fc82",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1796988131151
+      }
+    ],
+    "5.1 Create `backend/src/middleware/auth.js` that extracts the Bearer token from the `Authorization` header, verifies it with `jwt.verify(token, process.env.JWT_SECRET)`, attaches `req.user = {id, email, role}` to the request, and throws `AppError(401, 'AUTHENTICATION_REQUIRED')` on any failure": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271001967
+      }
+    ],
+    "5.2 Create `backend/src/middleware/rbac.js` exporting a `requireRole(...roles)` factory that returns middleware throwing `AppError(403, 'FORBIDDEN')` if `req.user.role` is not in the allowed roles list": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002082
+      }
+    ],
+    "5.3 Create `backend/src/services/authService.js` with `register`, `login`, `refresh`, and `changePassword` methods; `register` hashes passwords with bcrypt at 12 rounds, creates a User record and the appropriate role-specific profile, then signs an access token (15m expiry) and a refresh token (7d expiry); `login` verifies the password and checks `isActive`; `refresh` verifies using `JWT_REFRESH_SECRET`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002201
+      }
+    ],
+    "5.4 Create `backend/src/routes/auth.js` defining Zod validation schemas for each endpoint and mounting all auth routes: POST /register, POST /login, POST /logout, POST /refresh, PUT /password": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002344
+      }
+    ],
+    "5.5 Create `backend/src/controllers/authController.js` as thin wrappers that call the corresponding `authService` methods and return results via `sendSuccess`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002398
+      }
+    ],
+    "5.6 Write Jest unit tests in `backend/tests/auth.test.js` covering: successful registration returns tokens and user object without `passwordHash`; duplicate email returns 409; invalid input body returns 400 VALIDATION_ERROR; successful login; wrong password returns 401; inactive account returns 403; valid refresh token returns new access token; `changePassword` succeeds with correct current password and returns 400 with wrong current password": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002453
+      }
+    ],
+    "5.7 Write Supertest API integration tests in `backend/tests/auth.api.test.js` for all five auth endpoints, verifying HTTP status codes and response shapes against the design specification": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002506
+      }
+    ],
+    "6.1 Create `backend/src/services/customerService.js` with `getProfile`, `updateProfile`, `getAddresses`, `createAddress` (enforcing single-default constraint), `updateAddress` (with ownership check), and `deleteAddress` (with ownership check)": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002559
+      }
+    ],
+    "6.2 Create `backend/src/routes/customers.js` with Zod validation schemas and routes: GET /profile, PUT /profile, GET /addresses, POST /addresses, PUT /addresses/:id, DELETE /addresses/:id": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002615
+      }
+    ],
+    "6.3 Create `backend/src/controllers/customerController.js` as thin wrappers calling `customerService` methods and returning results via `sendSuccess`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002682
+      }
+    ],
+    "6.4 Wire the `/api/customers` router into `app.js` protected by both `auth` and `requireRole('CUSTOMER')` middleware": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002740
+      }
+    ],
+    "6.5 Write Jest tests covering: profile retrieval and update; address CRUD lifecycle; isDefault uniqueness (setting a new default clears the old one); ownership enforcement returning 403 when a customer attempts to modify another customer's address": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002796
+      }
+    ],
+    "7.1 Create `backend/src/services/restaurantService.js` with `listRestaurants` (supporting name search, cuisineType filter, and pagination), `getRestaurant` (returns 404 if not found or not active/approved), and `getMenu` (returns active categories with only available food items)": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002851
+      }
+    ],
+    "7.2 Create the public section of `backend/src/routes/restaurants.js` with three unauthenticated routes: GET /, GET /:id, GET /:id/menu": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002912
+      }
+    ],
+    "7.3 Write Jest tests covering: search by restaurant name returns matching results; filter by cuisineType returns only matching restaurants; pagination returns the correct page and total; request for an unknown restaurant ID returns 404; menu endpoint excludes unavailable items; search with no matches returns 200 with an empty array": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271002968
+      }
+    ],
+    "8.1 Extend `restaurantService.js` with `updateRestaurant`, `createCategory`, `listCategories`, `updateCategory`, `deleteCategory` (soft delete via `isActive=false`), `createItem`, `updateItem`, `deleteItem` (soft delete), and `setAvailability` — each verifying restaurant ownership through the caller's `RestaurantAdminProfile`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003027
+      }
+    ],
+    "8.2 Create `backend/src/routes/restaurantAdmin.js` with RESTAURANT_ADMIN-protected routes: PUT /:id, GET /:id/categories, POST /:id/categories, PUT /:id/categories/:catId, DELETE /:id/categories/:catId, POST /:id/items, PUT /:id/items/:itemId, DELETE /:id/items/:itemId, PATCH /:id/items/:itemId/availability": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003084
+      }
+    ],
+    "8.3 Merge the restaurant admin routes into the main restaurants router so public and admin paths share the `/api/restaurants` prefix": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003134
+      }
+    ],
+    "8.4 Write Jest tests covering: ownership enforcement (403 when a restaurant admin targets another restaurant); category create, update, and soft delete; item create, update, and soft delete; availability toggle updates `isAvailable` correctly": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003199
+      }
+    ],
+    "9.1 Create `backend/src/services/cartService.js` with `getCart` (returns items with computed subtotal and itemCount), `addItem` (validates item exists and `isAvailable`, checks `restaurantId` match against existing cart items, upserts `CartItem` quantity, sets `Cart.restaurantId`), `updateItem` (ownership check), `removeItem` (ownership check, resets `Cart.restaurantId` if the last item is removed), and `clearCart`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003302
+      }
+    ],
+    "9.2 Create `backend/src/routes/cart.js` with CUSTOMER-protected routes: GET /, POST /, PUT /items/:itemId, DELETE /items/:itemId, DELETE /": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003411
+      }
+    ],
+    "9.3 Write Jest tests covering: successfully adding an item; adding an item from a different restaurant returns 422 CART_RESTAURANT_MISMATCH; adding the same item twice increments quantity; updating quantity; removing an item; clearing the cart; adding an unavailable item returns 422 ITEM_UNAVAILABLE": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003526
+      }
+    ],
+    "10.1 Create `backend/src/services/couponService.js` with `validateCoupon({code, subtotal})` that checks `isActive`, `expiresAt`, `minOrderAmount`, and `maxUses`, then calculates the discount for PERCENTAGE and FIXED coupon types": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003637
+      }
+    ],
+    "10.2 Create `backend/src/routes/coupons.js` with a single CUSTOMER-protected route: POST /validate": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003748
+      }
+    ],
+    "10.3 Write Jest tests covering: valid PERCENTAGE coupon returns correct discount; valid FIXED coupon returns correct discount (capped at subtotal); inactive coupon returns 422 COUPON_INVALID; expired coupon returns 422 COUPON_EXPIRED; subtotal below minimum returns 422 COUPON_MIN_NOT_MET with the minimum amount in the error details": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003843
+      }
+    ],
+    "11.1 Create `backend/src/services/orderService.js` with `createOrder` (validates cart is non-empty and meets MIN_ORDER, runs a Prisma transaction that creates Order + OrderItem snapshot records, decrements `stockQuantity` where tracked and throws INSUFFICIENT_STOCK if it would go negative, sets `isAvailable=false` when stock reaches 0, clears the cart, creates a Payment record, increments coupon `usedCount` and creates a CouponUsage record), `getOrder` (with ownership check), `listOrders` (paginated, descending), and `cancelOrder` (PENDING status only, marks CARD payments as REFUNDED)": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271003964
+      }
+    ],
+    "11.2 Create `backend/src/routes/orders.js` with CUSTOMER-protected routes: POST /, GET /, GET /:id, POST /:id/cancel, POST /:id/review, POST /:id/payment": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004098
+      }
+    ],
+    "11.3 Create `backend/src/controllers/orderController.js` as thin wrappers calling `orderService` and returning results via `sendSuccess`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004215
+      }
+    ],
+    "11.4 Write Jest tests covering: `createOrder` produces correct subtotal, 10% tax, delivery fee logic (waived at $30+), and total; coupon discount applied correctly; subtotal below $10 returns 422 ORDER_BELOW_MINIMUM; empty cart returns 422 CART_INVALID; stock quantity decremented correctly; stock reaching 0 auto-sets `isAvailable=false`; full transaction rolls back on error; `cancelOrder` transitions PENDING to CANCELLED; cancelling a non-PENDING order returns 422 CANNOT_CANCEL; CARD payment marked REFUNDED on cancel; `listOrders` pagination works; `getOrder` returns 403 for wrong customer": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004310
+      }
+    ],
+    "12.1 Add `createReview(customerId, orderId, {rating, comment})` to `orderService.js`: verify order status is DELIVERED, check no existing review exists for this order, validate rating is between 1 and 5, then create the Review record": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004405
+      }
+    ],
+    "12.2 Wire the review handler into the existing POST /api/orders/:id/review route in the orders router": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004497
+      }
+    ],
+    "12.3 Write Jest tests covering: successfully creating a review on a DELIVERED order; attempting to review a non-DELIVERED order returns 422 REVIEW_NOT_ALLOWED; submitting a duplicate review returns 409 REVIEW_EXISTS; rating outside 1–5 range returns 400 VALIDATION_ERROR": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004616
+      }
+    ],
+    "13.1 Create `backend/src/services/restaurantOrderService.js` with `listOrders` (filtered by the caller's `restaurantId` from their `RestaurantAdminProfile`, with optional status filter and pagination), `acceptOrder` (transitions PENDING to ACCEPTED with ownership verification), `rejectOrder` (transitions PENDING to REJECTED with ownership verification, marks CARD payments as REFUNDED), and `updateStatus` (enforces the state machine ACCEPTED to PREPARING to READY_FOR_PICKUP only; on READY_FOR_PICKUP: finds an available rider, creates a `DeliveryAssignment`, and sets the rider's `isAvailable=false`)": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004747
+      }
+    ],
+    "13.2 Create `backend/src/routes/restaurantAdmin/orders.js` with routes: GET /, POST /:id/accept, POST /:id/reject, POST /:id/status": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004875
+      }
+    ],
+    "13.3 Wire the restaurant orders router at `/api/restaurant/orders` with `auth` and `requireRole('RESTAURANT_ADMIN')` middleware": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271004997
+      }
+    ],
+    "13.4 Write Jest tests covering: accept transitions PENDING to ACCEPTED; reject transitions PENDING to REJECTED; attempting an invalid status transition (e.g., ACCEPTED to DELIVERED) returns 422 INVALID_STATUS_TRANSITION; moving to READY_FOR_PICKUP auto-assigns an available rider and creates a DeliveryAssignment": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005174
+      }
+    ],
+    "14.1 Create `backend/src/services/riderService.js` with `getProfile`, `setAvailability`, `listAssignments` (with associated order info), `acceptAssignment` (sets `acceptedAt`), `rejectAssignment` (sets status=REJECTED, sets rider `isAvailable=true`, triggers re-assignment to the next available rider), `confirmPickup` (sets `pickedUpAt`, transitions order to PICKED_UP), `confirmDelivered` (sets `deliveredAt`, sets assignment status=DELIVERED, transitions order to DELIVERED, marks CASH payments as PAID, sets rider `isAvailable=true`), and `getHistory` (paginated completed assignments)": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005231
+      }
+    ],
+    "14.2 Create `backend/src/routes/rider.js` with RIDER-protected routes: GET /profile, PATCH /profile, PATCH /profile/availability, GET /assignments, POST /assignments/:id/accept, POST /assignments/:id/reject, POST /assignments/:id/pickup, POST /assignments/:id/delivered, GET /history": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005280
+      }
+    ],
+    "14.3 Write Jest tests covering: the full delivery flow (assigned to accepted to picked_up to delivered); rider reject triggers re-assignment to the next available rider; COD payment is marked PAID when delivery is confirmed": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005327
+      }
+    ],
+    "15.1 Create `backend/src/services/adminService.js` with `listUsers` (with role filter and pagination), `toggleUserActive`, `listRestaurants` (with approval status filter), `approveRestaurant`, `suspendRestaurant`, `getSettings` (returns key-value map), `updateSetting` (upsert), `listCoupons`, `createCoupon`, `updateCoupon`, `deactivateCoupon`, `listAllOrders` (with status/date/restaurant filters), `getSalesReport` (aggregates totalOrders and totalRevenue grouped by day), `getRestaurantReport` (order count, revenue, and average rating per restaurant), `getPopularItems` (top 20 by total quantity ordered), and `getRiderPerformance` (deliveries completed and average delivery time per rider)": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005378
+      }
+    ],
+    "15.2 Create `backend/src/routes/admin.js` mounting all admin endpoints under `/api/admin`, each protected by `auth` and `requireRole('SUPER_ADMIN')`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005431
+      }
+    ],
+    "15.3 Write Jest tests covering: toggling user active/inactive returns the updated user; approving a restaurant sets `isApproved=true`; creating a coupon persists and returns the new record; updating a coupon updates the specified fields; deactivating a coupon sets `isActive=false`; `getSalesReport` returns an object with `totalOrders`, `totalRevenue`, and a `daily` array": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005489
+      }
+    ],
+    "16.1 Configure `frontend/vite.config.js` to proxy all `/api` requests to `http://localhost:5000` so development fetches reach the backend without CORS issues": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005544
+      }
+    ],
+    "16.2 Create `frontend/src/api/client.js` as an Axios instance with `baseURL=/api`; add a request interceptor that reads the access token from `localStorage` and sets the `Authorization: Bearer` header; add a response interceptor that retries the original request once after calling POST /api/auth/refresh on a 401 response": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005599
+      }
+    ],
+    "16.3 Create `frontend/src/contexts/AuthContext.jsx` providing `{user, login, logout, loading}`; on mount it reads tokens from `localStorage` and decodes the JWT payload to populate `user`; `login` stores tokens and sets `user`; `logout` clears `localStorage` and resets `user` to null": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005654
+      }
+    ],
+    "16.4 Create `frontend/src/components/layout/Navbar.jsx` with a responsive navigation bar including the app logo, a \"Restaurants\" browse link, a cart icon with item-count badge, role-based links (My Orders for CUSTOMER, Dashboard for RESTAURANT_ADMIN/RIDER/SUPER_ADMIN), and either a login/register pair or a user dropdown depending on auth state": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005714
+      }
+    ],
+    "16.5 Create `frontend/src/components/layout/Footer.jsx` as a simple footer displaying the application name and navigation links": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005768
+      }
+    ],
+    "16.6 Create `frontend/src/components/common/ProtectedRoute.jsx` that redirects unauthenticated users to `/login`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005826
+      }
+    ],
+    "16.7 Create `frontend/src/components/common/RoleRoute.jsx` that redirects authenticated users to `/` if their role does not match the required role prop": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005883
+      }
+    ],
+    "16.8 Create `frontend/src/components/common/LoadingSpinner.jsx` and `frontend/src/components/common/ErrorMessage.jsx` as reusable presentational components": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005940
+      }
+    ],
+    "16.9 Create `frontend/src/App.jsx` with React Router defining all application routes: /, /login, /register, /restaurants, /restaurants/:id, /cart, /checkout, /orders, /orders/:id, /restaurant/dashboard, /rider/dashboard, /admin/dashboard, /admin/users, /admin/restaurants, /admin/coupons, /admin/orders, /admin/reports, and /admin/settings": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271005995
+      }
+    ],
+    "16.10 Create `frontend/src/pages/auth/Login.jsx` with an email/password form that calls POST /api/auth/login, stores the returned tokens in `localStorage`, updates `AuthContext`, and redirects the user to the appropriate dashboard based on their role": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006052
+      }
+    ],
+    "16.11 Create `frontend/src/pages/auth/Register.jsx` with fields for firstName, lastName, email, password, phone, and a role selector offering Customer, Restaurant Admin, and Rider options; on submit it calls POST /api/auth/register and redirects to login": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006112
+      }
+    ],
+    "17.1 Create `frontend/src/pages/customer/RestaurantList.jsx` displaying a grid of restaurant cards loaded from GET /api/restaurants; include a search bar for name filtering, cuisine-type filter chips, a loading skeleton state, and an empty state message when no results match": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006175
+      }
+    ],
+    "17.2 Create `frontend/src/components/restaurant/RestaurantCard.jsx` displaying the restaurant image, name, cuisine badge, delivery fee chip, and minimum order amount, with a hover shadow effect linking to the restaurant detail page": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006237
+      }
+    ],
+    "17.3 Create `frontend/src/pages/customer/RestaurantDetail.jsx` showing a restaurant header with cover image, description, and hours, followed by the menu loaded from GET /api/restaurants/:id/menu, grouped by category with sticky category navigation anchors": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006298
+      }
+    ],
+    "17.4 Create `frontend/src/components/restaurant/MenuItem.jsx` as a card showing the item image, name, description, price, and an \"Add to Cart\" button that calls `CartContext.addItem`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006351
+      }
+    ],
+    "18.1 Create `frontend/src/contexts/CartContext.jsx` that fetches cart state from GET /api/cart on mount and provides `{cart, addItem, updateItem, removeItem, clearCart, loading}`, keeping local state in sync with backend responses after each mutation": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006412
+      }
+    ],
+    "18.2 Create `frontend/src/pages/customer/Cart.jsx` displaying the list of cart items, the restaurant name, subtotal, a coupon input section, the delivery fee line (showing FREE when above the threshold), the tax line, the grand total, and a \"Proceed to Checkout\" button": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006530
+      }
+    ],
+    "18.3 Create `frontend/src/components/cart/CartItem.jsx` as a row displaying item name, unit price, a quantity stepper calling `updateItem` and `removeItem`, and the row subtotal": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006664
+      }
+    ],
+    "18.4 Create `frontend/src/components/cart/CouponInput.jsx` with a text input and Apply button that calls POST /api/coupons/validate, displays the discount amount on success, and shows an inline error message on failure": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006795
+      }
+    ],
+    "19.1 Create `frontend/src/pages/customer/Checkout.jsx` as a three-step checkout flow: Step 1 is address selection with an inline \"Add New Address\" form; Step 2 is payment method selection (COD or Card) with mock card fields clearly labeled \"Simulated — no real charge\"; Step 3 is an order review showing all line items, discounts, delivery fee, tax, and total, with a \"Place Order\" button that calls POST /api/orders and redirects to the confirmation page on success": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271006925
+      }
+    ],
+    "19.2 Create `frontend/src/pages/customer/OrderConfirmation.jsx` as a success page displaying the order ID, current status badge, an estimated delivery note, and buttons to track the order and return to the restaurant list": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007057
+      }
+    ],
+    "19.3 Create `frontend/src/components/checkout/AddressPicker.jsx` as a list of selectable address cards with an inline form to add a new delivery address via POST /api/customers/addresses": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007188
+      }
+    ],
+    "19.4 Create `frontend/src/components/checkout/PaymentMethodPicker.jsx` with two selectable cards — \"Cash on Delivery\" and \"Card (Simulated)\" — where selecting Card reveals mock card input fields labeled as simulated": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007320
+      }
+    ],
+    "20.1 Create `frontend/src/pages/customer/OrderHistory.jsx` displaying a paginated list of orders loaded from GET /api/orders, each showing a status badge, restaurant name, total, date, and a link to the order detail page; include an empty state for customers with no orders": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007448
+      }
+    ],
+    "20.2 Create `frontend/src/pages/customer/OrderDetail.jsx` showing the full order info, items table, pricing breakdown, delivery address, a vertical status timeline with timestamps, a cancel button visible only when status is PENDING, a rate-and-review form visible only when status is DELIVERED and no review exists, and automatic polling every 5 seconds while the order is in an active status": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007574
+      }
+    ],
+    "20.3 Create `frontend/src/components/order/StatusBadge.jsx` as a colored pill badge mapping each OrderStatus value to a distinct background color": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007710
+      }
+    ],
+    "20.4 Create `frontend/src/components/order/StatusTimeline.jsx` as a vertical stepper showing all status steps in order, marking completed steps with a checkmark and the timestamp, the current step as active, and future steps as muted": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007829
+      }
+    ],
+    "21.1 Create `frontend/src/pages/restaurant/Dashboard.jsx` displaying stats cards for pending order count, today's revenue, and active item count; a live pending orders queue polling GET /api/restaurant/orders every 10 seconds; and Accept/Reject action buttons on each pending order card": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271007959
+      }
+    ],
+    "21.2 Create `frontend/src/pages/restaurant/Orders.jsx` displaying all restaurant orders with status filter tabs (All, Pending, Accepted, Preparing, Ready, Completed), each order showing a summary card with item list and a status update dropdown": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008085
+      }
+    ],
+    "21.3 Create `frontend/src/pages/restaurant/MenuManager.jsx` with an accordion per food category, each containing a list of item rows with an availability toggle switch, Edit and Delete action buttons, and a form to add a new item; include an \"Add Category\" button at the top": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008207
+      }
+    ],
+    "21.4 Create `frontend/src/pages/restaurant/RestaurantSettings.jsx` with a form to edit the restaurant's name, description, cuisine type, opening/closing hours, and contact information, calling PUT /api/restaurants/:id on submit": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008350
+      }
+    ],
+    "21.5 Create `frontend/src/components/restaurant/OrderCard.jsx` as a card displaying customer name, item list summary, total amount, order timestamps, and contextual action buttons based on the current order status": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008493
+      }
+    ],
+    "22.1 Create `frontend/src/pages/rider/Dashboard.jsx` with an availability toggle that calls PATCH /api/rider/profile/availability, an active assignment card showing pickup and delivery addresses with the appropriate action button (Accept, Confirm Pickup, or Confirm Delivered), and an earnings summary section": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008614
+      }
+    ],
+    "22.2 Create `frontend/src/pages/rider/Assignments.jsx` listing current and historical assignments; active assignments display contextual action buttons progressing through Accept, Confirm Pickup, and Confirm Delivered": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008725
+      }
+    ],
+    "22.3 Create `frontend/src/components/rider/AssignmentCard.jsx` as a card displaying the pickup address, delivery address, order items count, estimated earnings, and action buttons appropriate to the assignment's current status": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008860
+      }
+    ],
+    "23.1 Create `frontend/src/pages/admin/Dashboard.jsx` with four stats cards (total users, total orders, today's revenue, active restaurants), a recent orders summary table, and quick-action links to the user, restaurant, coupon, and reports pages": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271008997
+      }
+    ],
+    "23.2 Create `frontend/src/pages/admin/Users.jsx` with a table of all users supporting role-based filtering, name/email search, and an Activate/Deactivate toggle per row that calls PATCH /api/admin/users/:id/toggle-active": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009128
+      }
+    ],
+    "23.3 Create `frontend/src/pages/admin/Restaurants.jsx` with a table of all restaurants supporting filter by approval status, and Approve/Suspend action buttons per row": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009258
+      }
+    ],
+    "23.4 Create `frontend/src/pages/admin/Coupons.jsx` with a coupon table showing code, type, value, usage, and status, plus Create and Edit buttons that open a modal form, and a Deactivate action per row": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009438
+      }
+    ],
+    "23.5 Create `frontend/src/pages/admin/Orders.jsx` with a table of all platform orders supporting filter by status, date range, and restaurant name": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009493
+      }
+    ],
+    "23.6 Create `frontend/src/pages/admin/Reports.jsx` with a revenue LineChart (Recharts) showing daily totals over a user-selected date range, a popular items BarChart, a restaurant performance table with order count/revenue/rating, and a rider performance table with deliveries/average time": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009551
+      }
+    ],
+    "23.7 Create `frontend/src/pages/admin/Settings.jsx` with a form to edit platform-level settings (delivery fee, tax rate, minimum order, free delivery threshold) loaded from GET /api/admin/settings and saved via PUT /api/admin/settings": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009607
+      }
+    ],
+    "24.1 Create `scripts/start-backend.bat` that changes directory to `backend/` and runs `npm start`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009666
+      }
+    ],
+    "24.2 Create `scripts/start-frontend.bat` that changes directory to `frontend/` and runs `npm run dev`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009726
+      }
+    ],
+    "24.3 Create `scripts/start-all.bat` that opens two separate `cmd` windows, one executing `start-backend.bat` and one executing `start-frontend.bat`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009795
+      }
+    ],
+    "24.4 Create `scripts/stop-all.bat` that uses `taskkill` to terminate node processes occupying ports 3000 and 5000": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009862
+      }
+    ],
+    "24.5 Create `scripts/setup-db.bat` that runs `npx prisma migrate dev` followed by `npx prisma db seed` from the project root": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009927
+      }
+    ],
+    "24.6 Create `docs/local-deployment-guide.md` with step-by-step PowerShell instructions for installing Node.js v20 LTS and PostgreSQL 18, running `npm install` in both `backend/` and `frontend/`, configuring `backend/.env`, running migrations and seed, starting both servers, opening the browser to http://localhost:3000, and a troubleshooting section for port conflicts and database connection errors; include a demo credentials table listing all seeded accounts": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271009992
+      }
+    ],
+    "24.7 Create `docs/api-specification.md` as a full API reference document with endpoint tables (method, path, auth required, request body, response shape) for all route groups: auth, customers, restaurants (public), restaurant admin, cart, coupons, orders, restaurant orders, rider, and admin": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271010053
+      }
+    ],
+    "24.8 Add `\"start\": \"node src/server.js\"` and `\"dev\": \"nodemon src/server.js\"` to the `\"scripts\"` section of `backend/package.json`": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271010115
+      }
+    ],
+    "24.9 Create `e2e/smoke.spec.js` as a Playwright smoke test that navigates to http://localhost:3000 and asserts the page title contains the application name": [
+      {
+        "executionId": "437c03a8-fc3a-44fb-a775-5a7549ae9abb",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795271010178
+      }
+    ],
+    "1. Project Bootstrap & Configuration": [
+      {
+        "executionId": "865f435c-074b-4bbf-a7f4-f503f4c3aa13",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795273441623
+      }
+    ],
+    "2. Database Schema & Migrations": [
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291685164
+      }
+    ],
+    "3. Seed Data": [
+      {
+        "executionId": "fdff74d2-ae66-434b-9095-d626e0ad4a0a",
+        "chatSessionId": "sess_f99acfb7-101c-4bcb-bde9-b77da156e72f",
+        "timestamp": 1795291713794
+      }
+    ]
+  }
+}

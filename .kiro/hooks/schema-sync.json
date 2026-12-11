@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Prisma Schema Sync Reminder",
+      "trigger": "PostFileSave",
+      "matcher": "backend/prisma/schema\\.prisma$",
+      "action": {
+        "type": "agent",
+        "prompt": "The Prisma schema file (backend/prisma/schema.prisma) was just saved. Before continuing, remind the developer to run the following commands to keep the database in sync:\n\n1. `cd backend && npx prisma migrate dev --name <migration-name>` — apply schema changes to the database\n2. `npx prisma generate` — regenerate the Prisma client\n3. Verify that all existing tests still pass after the migration\n\nAlso check: does this schema change affect any existing seed data in `backend/prisma/seed.js`? If so, update the seed file to match the new schema before running migrations."
+      }
+    }
+  ]
+}

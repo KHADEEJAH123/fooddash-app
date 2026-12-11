@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run Tests on Save",
+      "trigger": "PostFileSave",
+      "matcher": "backend/(src|tests)/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "cd D:/kiro/backend && npm test -- --passWithNoTests --testPathPattern=\"$(echo $KIRO_FILE | sed 's/.*tests\\///' | sed 's/\\.test\\.js//')\" 2>&1 | tail -20"
+      }
+    }
+  ]
+}

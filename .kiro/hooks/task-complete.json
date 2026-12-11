@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Task Complete Checklist",
+      "trigger": "PostFileSave",
+      "matcher": "planning/project-state\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "The project-state.md file was just updated. Check whether any task was just moved to 'Completed'. If so, verify the following Definition of Done checklist items and remind the developer if any are missing:\n\n1. All acceptance criteria for referenced requirement IDs pass\n2. Unit tests exist and pass\n3. API integration tests (Supertest) cover new endpoints\n4. Code coverage remains >= 80%\n5. ESLint reports zero errors\n6. App health check (`GET /api/health`) still returns 200\n7. No secrets or passwords in committed code\n8. planning/project-state.md updated correctly\n\nIf this was a checkpoint task (contains 'Checkpoint' in name), also confirm all tests in the sprint pass and provide a summary."
+      }
+    }
+  ]
+}
