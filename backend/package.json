@@ -7,15 +7,15 @@
     "test": "jest --forceExit",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "db:migrate": "prisma7 migrate dev --schema=../prisma/schema.prisma",
-    "db:migrate:deploy": "prisma7 migrate deploy --schema=../prisma/schema.prisma",
-    "db:validate": "prisma7 validate --schema=../prisma/schema.prisma",
-    "db:studio": "prisma7 studio --schema=../prisma/schema.prisma",
-    "prisma:generate": "prisma7 generate --schema=../prisma/schema.prisma",
-    "build": "npx prisma7 generate --schema=../prisma/schema.prisma"
+    "db:migrate": "prisma7 migrate dev --schema=./prisma/schema.prisma",
+    "db:migrate:deploy": "prisma7 migrate deploy --schema=./prisma/schema.prisma",
+    "db:validate": "prisma7 validate --schema=./prisma/schema.prisma",
+    "db:studio": "prisma7 studio --schema=./prisma/schema.prisma",
+    "prisma:generate": "prisma7 generate --schema=./prisma/schema.prisma",
+    "build": "npx prisma7 generate --schema=./prisma/schema.prisma"
   },
   "prisma": {
-    "seed": "node ../prisma/seed.cjs"
+    "seed": "node ./prisma/seed.cjs"
   },
   "jest": {
     "testEnvironment": "node"
