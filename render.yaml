@@ -6,23 +6,25 @@ services:
     region: oregon
     plan: free
     rootDir: backend
-    buildCommand: npm install && npx prisma7 generate --schema=../prisma/schema.prisma
-    startCommand: npm start
+    buildCommand: npm install --include=dev && npx prisma7 generate --schema=../prisma/schema.prisma && npx prisma7 migrate deploy --schema=../prisma/schema.prisma
+    startCommand: node src/server.js
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: fooddash-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        sync: false
+        value: https://fooddash-frontend.onrender.com
       - key: PORT
         value: 10000
 
-  # Frontend served as a web service using serve
+  # Frontend
   - type: web
     name: fooddash-frontend
     runtime: node
@@ -33,7 +35,7 @@ services:
     startCommand: npx serve dist -l 3000
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://fooddash-api.onrender.com
 
 databases:
   - name: fooddash-db
