@@ -1,5 +1,4 @@
 services:
-  # Backend API
   - type: web
     name: fooddash-api
     runtime: node
@@ -20,11 +19,10 @@ services:
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        value: https://fooddash-frontend.onrender.com
+        value: https://fooddash-frontend-a5wb.onrender.com
       - key: PORT
         value: 10000
 
-  # Frontend
   - type: web
     name: fooddash-frontend
     runtime: node
@@ -35,7 +33,7 @@ services:
     startCommand: npx serve dist -l 3000
     envVars:
       - key: VITE_API_URL
-        value: https://fooddash-api.onrender.com
+        value: https://fooddash-api-03lv.onrender.com
 
 databases:
   - name: fooddash-db
