@@ -52,6 +52,9 @@ describe('emailService', () => {
       port: 587,
       secure: false,
       auth: { user: 'mailer@example.com', pass: 'secret' },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000,
     });
   });
 
