@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const adminService = require('../services/adminService');
+const emailService = require('../services/emailService');
 const { sendSuccess } = require('../utils/response');
 
 router.get('/users', async (req, res, next) => {
@@ -57,6 +58,24 @@ router.get('/reports/sales', async (req, res, next) => {
 
 router.get('/reports/popular-items', async (req, res, next) => {
   try { sendSuccess(res, await adminService.getPopularItems()); } catch (e) { next(e); }
+});
+
+router.get('/smtp/status', async (req, res, next) => {
+  try { sendSuccess(res, await emailService.verifySmtpConnection()); } catch (e) { next(e); }
+});
+
+router.post('/smtp/test', async (req, res, next) => {
+  try {
+    const to = req.body?.to || req.user.email;
+    const result = await emailService.sendMail({
+      to,
+      subject: 'FoodDash SMTP Test Email',
+      text: 'This is a test email from FoodDash confirming SMTP is configured.',
+      html: '<p>This is a test email from <strong>FoodDash</strong> confirming SMTP is configured.</p>',
+      throwOnError: true,
+    });
+    sendSuccess(res, result);
+  } catch (e) { next(e); }
 });
 
 module.exports = router;

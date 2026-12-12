@@ -677,3 +677,59 @@ None. Last verified result: 72/72 PASS (previous session)
 
 ### IMPORTANT: Wake Render first
   Open https://fooddash-api.onrender.com/api/health in browser and wait (up to 60s)
+---
+## Session End Hook (2026-12-07 Final)
+
+### In-Progress Tasks: NONE
+
+### Tests Run This Session: NONE
+Last verified: 72/72 PASS (local), production smoke pending Render wakeup
+
+### .env Security Check: PASSED
+- backend/.env:  last modified 2026-11-22  gitignored  NOT committed
+- .env (root):   last modified 2026-11-22  gitignored  NOT committed
+- .env.example:  2026-11-21  placeholders only  SAFE
+- No .env files created or modified this session
+
+### Git State at Session End
+- Latest commit: aabe17b (chore: update task statuses and project state)
+- Branch: main
+- Working tree: clean
+- Remote: https://github.com/KHADEEJAH123/fooddash-app.git
+
+### Summary: What Was Done This Full Project Session Series
+1. Full FoodDash app built (Express backend + React frontend + PostgreSQL)
+2. 72/72 Playwright tests passing (40 API + 32 UI POM)
+3. 10 QA deliverables complete (user stories, test cases, RTM, POM scripts, AI agents, orchestration, execution report, defect report, dashboard, demo guide)
+4. MCP server configured: .kiro/settings/mcp.json -> playwright Connected (25 tools)
+5. Deployed to Render.com:
+   - fooddash-db: PostgreSQL (created)
+   - fooddash-frontend: React app (created)
+   - fooddash-api: Express API (deployed, awaiting verification)
+6. Production Playwright configs created for testing against live Render URLs
+
+### For Next Session
+1. Wake Render: open https://fooddash-api.onrender.com/api/health (wait up to 60s)
+2. Run production smoke: npx playwright test e2e/production-smoke.spec.cjs --config=playwright.render.api.config.cjs
+3. If api health fails, check Render logs on fooddash-api service
+4. Seed DB if needed: node prisma/seed.cjs (from Render Shell in fooddash-api)
+5. Demo URL: https://fooddash-frontend.onrender.com
+---
+## Session End (2026-12-07 URL Fix + Frontend Confirmed Live)
+
+### Accomplished
+1. User confirmed frontend IS their app at: https://fooddash-frontend-a5wb.onrender.com
+2. App shows FoodDash branding, search, cuisine filters - loading spinner = API cold start
+3. Actual Render URLs confirmed:
+   Frontend: https://fooddash-frontend-a5wb.onrender.com
+   API:      https://fooddash-api-03lv.onrender.com
+4. Updated all configs with correct URLs and pushed (commit 02887b8)
+
+### What Remains
+1. Wake API: open https://fooddash-api-03lv.onrender.com/api/health (wait 60s)
+2. Redeploy frontend on Render (Manual Deploy) so VITE_API_URL is rebuilt with correct URL
+3. After redeploy: restaurants will load on the page
+4. Run production smoke tests:
+   npx playwright test e2e/production-smoke.spec.cjs --config=playwright.render.api.config.cjs
+
+### No In-Progress Tasks | No .env Modified | Tests: 72/72 PASS (local)

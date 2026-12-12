@@ -3,7 +3,7 @@ const API = 'https://fooddash-api-03lv.onrender.com/api';
 
 test.describe('Production Smoke Tests', () => {
   test('health check returns ok', async ({ request }) => {
-    const r = await request.get(\\/health\);
+    const r = await request.get(`${API}/health`);
     expect(r.ok()).toBeTruthy();
     const body = await r.json();
     expect(body.data.status).toBe('ok');
@@ -12,7 +12,7 @@ test.describe('Production Smoke Tests', () => {
   });
 
   test('restaurants are seeded and public', async ({ request }) => {
-    const r = await request.get(\\/restaurants\);
+    const r = await request.get(`${API}/restaurants`);
     expect(r.ok()).toBeTruthy();
     const body = await r.json();
     expect(body.data.pagination.total).toBeGreaterThanOrEqual(5);
@@ -20,7 +20,7 @@ test.describe('Production Smoke Tests', () => {
   });
 
   test('admin login works on production', async ({ request }) => {
-    const r = await request.post(\\/auth/login\, {
+    const r = await request.post(`${API}/auth/login`, {
       data: { email: 'admin@foodapp.com', password: 'Admin@123' }
     });
     expect(r.ok()).toBeTruthy();
@@ -31,7 +31,7 @@ test.describe('Production Smoke Tests', () => {
   });
 
   test('customer login works on production', async ({ request }) => {
-    const r = await request.post(\\/auth/login\, {
+    const r = await request.post(`${API}/auth/login`, {
       data: { email: 'customer1@test.com', password: 'Customer@123' }
     });
     expect(r.ok()).toBeTruthy();

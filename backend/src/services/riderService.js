@@ -1,5 +1,6 @@
 const prisma = require('../config/database');
 const { AppError } = require('../utils/errors');
+const { notifyCustomerOrderStatus } = require('./emailService');
 
 async function getRiderProfile(userId) {
   return prisma.riderProfile.findUnique({ where: { userId }, include: { user: { select: { firstName: true, lastName: true, email: true, phone: true } } } });
@@ -47,7 +48,8 @@ async function confirmPickup(userId, assignmentId) {
   const a = await prisma.deliveryAssignment.findFirst({ where: { id: assignmentId, riderId: rp.id } });
   if (!a) throw new AppError(403, 'FORBIDDEN', 'Assignment not found');
   await prisma.deliveryAssignment.update({ where: { id: assignmentId }, data: { pickedUpAt: new Date() } });
-  await prisma.order.update({ where: { id: a.orderId }, data: { status: 'PICKED_UP' } });
+  const updatedOrder = await prisma.order.update({ where: { id: a.orderId }, data: { status: 'PICKED_UP' } });
+  void notifyCustomerOrderStatus(prisma, updatedOrder.customerId, updatedOrder, 'PICKED_UP');
   return prisma.deliveryAssignment.findUnique({ where: { id: assignmentId }, include: { order: true } });
 }
 
@@ -56,11 +58,12 @@ async function confirmDelivered(userId, assignmentId) {
   const a = await prisma.deliveryAssignment.findFirst({ where: { id: assignmentId, riderId: rp.id }, include: { order: { include: { payment: true } } } });
   if (!a) throw new AppError(403, 'FORBIDDEN', 'Assignment not found');
   await prisma.deliveryAssignment.update({ where: { id: assignmentId }, data: { deliveredAt: new Date(), status: 'DELIVERED' } });
-  await prisma.order.update({ where: { id: a.orderId }, data: { status: 'DELIVERED' } });
+  const updatedOrder = await prisma.order.update({ where: { id: a.orderId }, data: { status: 'DELIVERED' } });
   if (a.order.paymentMethod === 'CASH') {
     await prisma.payment.update({ where: { orderId: a.orderId }, data: { status: 'PAID' } });
   }
   await prisma.riderProfile.update({ where: { id: rp.id }, data: { isAvailable: true } });
+  void notifyCustomerOrderStatus(prisma, updatedOrder.customerId, updatedOrder, 'DELIVERED');
   return prisma.deliveryAssignment.findUnique({ where: { id: assignmentId }, include: { order: true } });
 }
 

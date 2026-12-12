@@ -1,5 +1,6 @@
 const prisma = require('../config/database');
 const { AppError } = require('../utils/errors');
+const { notifyCustomerOrderStatus } = require('./emailService');
 
 const VALID_TRANSITIONS = {
   ACCEPTED: ['PREPARING'],
@@ -30,7 +31,9 @@ async function acceptOrder(adminUserId, orderId) {
   const order = await prisma.order.findFirst({ where: { id: orderId, restaurantId } });
   if (!order) throw new AppError(403, 'FORBIDDEN', 'Order not found');
   if (order.status !== 'PENDING') throw new AppError(422, 'INVALID_STATUS_TRANSITION', 'Only PENDING orders can be accepted');
-  return prisma.order.update({ where: { id: orderId }, data: { status: 'ACCEPTED' } });
+  const updated = await prisma.order.update({ where: { id: orderId }, data: { status: 'ACCEPTED' } });
+  void notifyCustomerOrderStatus(prisma, updated.customerId, updated, 'ACCEPTED');
+  return updated;
 }
 
 async function rejectOrder(adminUserId, orderId) {
@@ -42,7 +45,9 @@ async function rejectOrder(adminUserId, orderId) {
   if (order.payment?.status === 'PAID') {
     await prisma.payment.update({ where: { orderId }, data: { status: 'REFUNDED' } });
   }
-  return prisma.order.findUnique({ where: { id: orderId } });
+  const rejected = await prisma.order.findUnique({ where: { id: orderId } });
+  void notifyCustomerOrderStatus(prisma, rejected.customerId, rejected, 'REJECTED');
+  return rejected;
 }
 
 async function updateStatus(adminUserId, orderId, newStatus) {
@@ -61,6 +66,7 @@ async function updateStatus(adminUserId, orderId, newStatus) {
       await prisma.riderProfile.update({ where: { id: availableRider.id }, data: { isAvailable: false } });
     }
   }
+  void notifyCustomerOrderStatus(prisma, updated.customerId, updated, newStatus);
   return updated;
 }
 

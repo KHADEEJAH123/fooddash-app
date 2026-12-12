@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const prisma = require('../config/database');
 const { AppError } = require('../utils/errors');
+const emailService = require('./emailService');
 
 const SALT_ROUNDS = 12;
 
@@ -48,6 +49,7 @@ async function register({ firstName, lastName, email, password, phone, role = 'C
     await prisma.restaurantAdminProfile.create({ data: { userId: user.id, restaurantId: restaurant.id } });
   }
 
+  void emailService.sendWelcomeEmail(user);
   const accessToken = signAccessToken(user);
   const refreshToken = signRefreshToken(user);
   return { user: sanitizeUser(user), accessToken, refreshToken };

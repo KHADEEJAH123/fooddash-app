@@ -26,10 +26,9 @@ frontend/.vite/
 # Backend
 backend/dist/
 
-# Prisma
+# Prisma (keep backend migrations tracked for production deploy)
 prisma/migrations/
-backend/prisma/migrations/*/migration.sql
-# Keep migration directories but ignore generated client if desired
+# backend/prisma/migrations/*/migration.sql
 # backend/node_modules/.prisma/
 
 # Logs

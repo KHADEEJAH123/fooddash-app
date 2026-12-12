@@ -2,6 +2,7 @@ const prisma = require('../config/database');
 const { AppError } = require('../utils/errors');
 const { calculateDiscount, calculateOrderTotals, MIN_ORDER_AMOUNT } = require('../utils/pricing');
 const { validateCoupon } = require('./couponService');
+const { notifyCustomerOrderStatus } = require('./emailService');
 const { randomUUID } = require('crypto');
 
 async function createOrder(userId, { deliveryAddressId, paymentMethod, couponCode, notes }) {
@@ -86,6 +87,7 @@ async function createOrder(userId, { deliveryAddressId, paymentMethod, couponCod
     return o;
   });
 
+  void notifyCustomerOrderStatus(prisma, userId, order, 'PLACED');
   return order;
 }
 
@@ -117,7 +119,9 @@ async function cancelOrder(userId, orderId) {
   if (order.payment && order.payment.status === 'PAID') {
     await prisma.payment.update({ where: { orderId }, data: { status: 'REFUNDED' } });
   }
-  return prisma.order.findUnique({ where: { id: orderId }, include: { payment: true } });
+  const cancelled = await prisma.order.findUnique({ where: { id: orderId }, include: { payment: true } });
+  void notifyCustomerOrderStatus(prisma, userId, cancelled, 'CANCELLED');
+  return cancelled;
 }
 
 async function createReview(userId, orderId, { rating, comment }) {

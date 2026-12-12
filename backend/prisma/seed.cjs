@@ -11,7 +11,14 @@ const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  console.log('ðŸŒ± Seeding database with expanded data...');
+  const force = process.argv.includes('--force');
+  const existingUsers = await prisma.user.count();
+  if (!force && existingUsers > 0) {
+    console.log(`Database already has ${existingUsers} users; skipping seed (pass --force to reset).`);
+    return;
+  }
+
+  console.log('🌱 Seeding database with expanded data...');
 
   // Clear in FK order
   await prisma.review.deleteMany();

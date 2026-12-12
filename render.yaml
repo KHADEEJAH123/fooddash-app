@@ -5,7 +5,7 @@ services:
     region: oregon
     plan: free
     rootDir: backend
-    buildCommand: npm install --include=dev && npm run build && npm run db:migrate:deploy
+    buildCommand: npm install --include=dev && npm run build && npm run db:migrate:deploy && node prisma/seed.cjs
     startCommand: node src/server.js
     envVars:
       - key: NODE_ENV
@@ -22,6 +22,18 @@ services:
         value: https://fooddash-frontend-a5wb.onrender.com
       - key: PORT
         value: 10000
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_SECURE
+        value: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
 
   - type: web
     name: fooddash-frontend
