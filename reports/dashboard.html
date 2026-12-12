@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodDash — Quality Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 32px 20px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 26px; color: #c2410c; }
+    .sub { color: #475569; font-size: 14px; margin-top: 4px; }
+    .badge { background: #dcfce7; color: #166534; font-weight: 700; padding: 8px 14px; border-radius: 999px; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+    .metric { font-size: 28px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #64748b; font-weight: 600; }
+    .note { font-size: 12px; color: #16a34a; font-weight: 600; }
+    h2 { font-size: 17px; margin: 24px 0 12px; color: #1e293b; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #fff7ed; color: #9a3412; text-align: left; padding: 10px 14px; border-bottom: 1px solid #fed7aa; }
+    td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+    .ok { color: #16a34a; font-weight: 700; }
+    .links a { color: #ea580c; text-decoration: none; margin-right: 16px; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>FoodDash — Quality Dashboard</h1>
+        <div class="sub">Generated 2026-12-12 · Live Production Verification &amp; Jira Traceability</div>
+      </div>
+      <div class="badge">READY TO SHIP · 100% PASS</div>
+    </header>
+
+    <div class="grid">
+      <div class="card"><div class="label">Live Render E2E</div><div class="metric">77 / 77</div><div class="note">44 API + 33 Chrome UI Passed</div></div>
+      <div class="card"><div class="label">Backend Email Unit Tests</div><div class="metric">4 / 4</div><div class="note">SMTP &amp; Brevo API Passed</div></div>
+      <div class="card"><div class="label">Jira Tracked Items (FOOD)</div><div class="metric">123 Done</div><div class="note">7 Workstreams · 30 Stories · 86 Tests</div></div>
+      <div class="card"><div class="label">Open Defects</div><div class="metric">0</div><div class="note">RTM Coverage ~98%</div></div>
+    </div>
+
+    <div class="card links" style="margin-bottom:24px;">
+      <strong>Project Links:</strong>&nbsp;&nbsp;
+      <a href="https://fooddash-frontend-a5wb.onrender.com" target="_blank">Live Frontend</a>
+      <a href="https://fooddash-api-03lv.onrender.com/api/health" target="_blank">Live API Health</a>
+      <a href="https://nu-team-yy8k9q73.atlassian.net/jira/core/projects/FOOD/board" target="_blank">Jira Board (FOOD)</a>
+      <a href="https://github.com/KHADEEJAH123/fooddash-app" target="_blank">GitHub Repo</a>
+    </div>
+
+    <h2>Test Suites Summary</h2>
+    <table>
+      <thead><tr><th>Suite</th><th>Target</th><th>Passed</th><th>Failed</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Live API E2E (<code>api.spec.cjs</code>, <code>smoke.spec.cjs</code>, <code>production-smoke.spec.cjs</code>)</td><td>Render API</td><td>44</td><td>0</td><td class="ok">PASS</td></tr>
+        <tr><td>Live POM UI Suites (<code>pom-auth</code>, <code>pom-browse</code>, <code>pom-admin</code>, <code>pom-restaurant</code>, <code>pom-rider</code>)</td><td>Render Frontend</td><td>32</td><td>0</td><td class="ok">PASS</td></tr>
+        <tr><td>Full Ordering Lifecycle E2E (<code>pom-order-flow.spec.cjs</code>)</td><td>Render Full Flow</td><td>1</td><td>0</td><td class="ok">PASS</td></tr>
+        <tr><td>Email Service Unit Tests (<code>backend/tests/emailService.test.js</code>)</td><td>Local / CI</td><td>4</td><td>0</td><td class="ok">PASS</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Requirements Coverage by Domain</h2>
+    <table>
+      <thead><tr><th>Domain</th><th>Requirement IDs</th><th>User Stories</th><th>Coverage</th></tr></thead>
+      <tbody>
+        <tr><td>AUTH</td><td>AUTH-01 to AUTH-07</td><td>US-001 to US-005</td><td class="ok">100%</td></tr>
+        <tr><td>BROWSE</td><td>BROWSE-01 to BROWSE-05</td><td>US-006 to US-010</td><td class="ok">100%</td></tr>
+        <tr><td>CART &amp; COUPON</td><td>CART-01 to CART-05, COUP-01 to COUP-02</td><td>US-011 to US-015</td><td class="ok">100%</td></tr>
+        <tr><td>ORDER</td><td>ORD-01 to ORD-07</td><td>US-016 to US-022</td><td class="ok">100%</td></tr>
+        <tr><td>RESTAURANT</td><td>REST-01 to REST-05</td><td>US-023 to US-027</td><td class="ok">90%+</td></tr>
+        <tr><td>RIDER</td><td>RIDER-01 to RIDER-03</td><td>US-028 to US-029</td><td class="ok">100%</td></tr>
+        <tr><td>ADMIN &amp; SECURITY</td><td>ADM-01 to ADM-06, SEC-01 to SEC-03</td><td>US-030</td><td class="ok">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
