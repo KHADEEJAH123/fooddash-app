@@ -17,6 +17,8 @@ describe('emailService', () => {
     delete process.env.SMTP_USER;
     delete process.env.SMTP_PASS;
     delete process.env.EMAIL_FROM;
+    delete process.env.BREVO_API_KEY;
+    global.fetch = jest.fn();
     emailService.resetTransporter();
   });
 
@@ -44,6 +46,7 @@ describe('emailService', () => {
     expect(status).toEqual({
       configured: true,
       verified: true,
+      provider: 'smtp',
       host: 'smtp.example.com',
       port: 587,
     });
@@ -56,6 +59,40 @@ describe('emailService', () => {
       greetingTimeout: 8000,
       socketTimeout: 10000,
     });
+  });
+
+  it('verifies and sends email via Brevo HTTPS API when BREVO_API_KEY is set', async () => {
+    process.env.BREVO_API_KEY = 'xkeysib-test-key';
+    process.env.EMAIL_FROM = 'fooddash <ayeshaaahraf012@gmail.com>';
+
+    global.fetch
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ email: 'ayeshaaahraf012@gmail.com' }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        text: async () => JSON.stringify({ messageId: '<brevo-123>' }),
+      });
+
+    expect(emailService.isSmtpConfigured()).toBe(true);
+    const status = await emailService.verifySmtpConnection();
+    expect(status).toEqual({
+      configured: true,
+      verified: true,
+      provider: 'brevo',
+      accountEmail: 'ayeshaaahraf012@gmail.com',
+    });
+
+    const res = await emailService.sendWelcomeEmail({ email: 'cust@example.com', firstName: 'Sara' });
+    expect(res).toEqual({ sent: true, provider: 'brevo', messageId: '<brevo-123>' });
+    expect(global.fetch).toHaveBeenLastCalledWith(
+      'https://api.brevo.com/v3/smtp/email',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({ 'api-key': 'xkeysib-test-key' }),
+      })
+    );
   });
 
   it('sends order confirmation and status update emails when configured', async () => {
