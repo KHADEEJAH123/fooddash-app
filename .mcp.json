@@ -1,0 +1,18 @@
+{
+	"mcpServers": {
+		"playwright": {
+			"type": "stdio",
+			"command": "node",
+			"args": [
+				"C:\\Users\\Khadeejah Ashraf\\.gemini\\antigravity\\scratch\\kiro/node_modules/@playwright/mcp/cli.js",
+				"--browser",
+				"chromium",
+				"--viewport-size",
+				"1280x720"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}
