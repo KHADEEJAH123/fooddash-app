@@ -1,6 +1,11 @@
-# Food Delivery Application
+# FoodDash — Food Delivery Application
 
-A full-stack food delivery platform built with React + Vite (frontend) and Node.js + Express + PostgreSQL (backend).
+A full-stack food delivery platform built with React + Vite (frontend) and Node.js + Express + PostgreSQL + Prisma (backend).
+
+- **Live Frontend:** https://fooddash-frontend-a5wb.onrender.com
+- **Live Backend API:** https://fooddash-api-03lv.onrender.com/api
+- **API Health Check:** https://fooddash-api-03lv.onrender.com/api/health
+- **Repository:** https://github.com/KHADEEJAH123/fooddash-app
 
 ---
 
@@ -8,27 +13,29 @@ A full-stack food delivery platform built with React + Vite (frontend) and Node.
 
 ### Prerequisites
 
-- Node.js v20 LTS
+- Node.js v20+
 - PostgreSQL 15+
 - npm 10+
 
 ### Setup
 
 ```bash
-# 1. Clone and enter the project
-cd D:\kiro
+# 1. Enter the project directory
+cd kiro
 
-# 2. Copy environment variables
-cp .env.example .env
-# Edit .env and fill in your DATABASE_URL and JWT secrets
+# 2. Configure environment variables
+cp backend/.env.example backend/.env
+# Edit backend/.env and fill in DATABASE_URL, JWT secrets, and optional SMTP_* settings
 
 # 3. Install backend dependencies
 cd backend
 npm install
 
-# 4. Run database migrations and seed
-npx prisma migrate dev
-npx prisma db seed
+# 4. Generate Prisma client, run migrations, and seed demo data
+npm run build
+npm run db:migrate:deploy
+node prisma/seed.cjs
+# (Use `node prisma/seed.cjs --force` to reset and re-seed an existing database)
 
 # 5. Start backend
 npm run dev
@@ -41,7 +48,7 @@ npm install
 npm run dev
 ```
 
-The frontend runs on **http://localhost:3000** and the backend API on **http://localhost:5000**.
+The frontend runs locally on **http://localhost:5173** (or **http://localhost:3000** when served with `serve`) and the backend API on **http://localhost:5000**.
 
 ### Quick Start with Scripts
 
@@ -49,8 +56,36 @@ The frontend runs on **http://localhost:3000** and the backend API on **http://l
 # Windows — run from project root
 scripts\setup-db.bat       # First-time DB setup
 scripts\start-all.bat      # Start both servers
-scripts\stop-all.bat       # Stop both servers
 ```
+
+---
+
+## SMTP Email Configuration
+
+FoodDash uses `nodemailer` ([backend/src/services/emailService.js](backend/src/services/emailService.js)) to send non-blocking transactional emails for:
+- **User registration** (welcome email)
+- **Order placement** (order confirmation)
+- **Order lifecycle updates** (`ACCEPTED`, `REJECTED`, `PREPARING`, `READY_FOR_PICKUP`, `PICKED_UP`, `DELIVERED`, `CANCELLED`)
+
+If `SMTP_*` variables are not set, the backend safely skips email sending without failing requests.
+
+### Environment Variables
+
+Add these to `backend/.env` (local) and to **Render → `fooddash-api` → Environment** (production):
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-16-char-app-password
+EMAIL_FROM=fooddash <your-email@gmail.com>
+```
+
+### Verify SMTP (Super Admin)
+
+- `GET /api/admin/smtp/status` — checks whether SMTP is configured and verifies the connection (`transporter.verify()`).
+- `POST /api/admin/smtp/test` — sends a test email to `{ "to": "recipient@example.com" }` (defaults to the logged-in admin's email).
 
 ---
 
@@ -60,40 +95,35 @@ scripts\stop-all.bat       # Stop both servers
 food-delivery/
 ├── backend/
 │   ├── prisma/
+│   │   ├── migrations/       # Prisma SQL migrations
 │   │   ├── schema.prisma     # Database schema
-│   │   └── seed.js           # Seed data
+│   │   └── seed.cjs          # Idempotent seed script
 │   ├── src/
-│   │   ├── config/           # DB config, constants
-│   │   ├── controllers/      # Route handlers
-│   │   ├── middleware/        # Auth, RBAC, error handling
+│   │   ├── config/           # DB config
+│   │   ├── middleware/       # Auth, RBAC, error handling, validation
 │   │   ├── routes/           # Express routers
-│   │   ├── services/         # Business logic
-│   │   └── utils/            # Helpers
-│   ├── tests/                # Jest + Supertest tests
-│   ├── app.js                # Express app setup
-│   └── server.js             # HTTP server entry point
+│   │   ├── services/         # Business logic + emailService (SMTP)
+│   │   └── utils/            # Helpers (errors, pricing, response)
+│   ├── tests/                # Jest + Supertest unit/API tests
+│   └── package.json
 ├── frontend/
 │   ├── public/
 │   └── src/
-│       ├── api/              # Axios client + endpoint functions
+│       ├── api/              # Axios client
 │       ├── components/       # Reusable UI components
 │       ├── contexts/         # React contexts (Auth, Cart)
-│       ├── hooks/            # Custom React hooks
-│       ├── pages/            # Page-level components
-│       └── utils/            # Frontend helpers
+│       └── pages/            # Page-level components
+├── e2e/                      # Playwright API, POM UI, and production smoke tests
+├── qa/                       # User stories, test cases, RTM, reports
 ├── docs/
 │   ├── local-deployment-guide.md
+│   ├── render-deployment-guide.md
 │   └── api-specification.md
 ├── planning/
 │   ├── project-state.md      # Task and progress tracking
 │   └── approval-log.md       # Formal approvals
 ├── scripts/                  # Windows batch scripts
-├── specs-support/            # Clarification Q&A
-├── .kiro/
-│   ├── specs/                # Kiro spec documents
-│   ├── steering/             # AI steering instructions
-│   ├── agents/               # Custom AI agent definitions
-│   └── hooks/                # Kiro automation hooks
+├── render.yaml               # Render Blueprint configuration
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -130,11 +160,11 @@ food-delivery/
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18, Vite, Tailwind CSS, React Router v6, Axios |
-| Backend | Node.js v20 LTS, Express 4, JWT, bcryptjs, Zod |
-| Database | PostgreSQL 15, Prisma ORM |
+| Frontend | React 19, Vite 8, Tailwind CSS 4, React Router v7, Axios |
+| Backend | Node.js, Express 5, JWT, bcryptjs, Zod, Nodemailer |
+| Database | PostgreSQL 15, Prisma 7 (`@prisma/adapter-pg`) |
 | Testing | Jest, Supertest, Playwright |
-| Dev Tools | ESLint, Prettier |
+| Hosting | Render (Web Services + Managed PostgreSQL) |
 
 ---
 
@@ -150,9 +180,10 @@ curl http://localhost:5000/api/health
 ## Documentation
 
 - [Local Deployment Guide](docs/local-deployment-guide.md)
+- [Render Deployment Guide](docs/render-deployment-guide.md)
 - [API Specification](docs/api-specification.md)
+- [User Stories](qa/01-user-stories.md)
 - [Project State](planning/project-state.md)
-- [Foundation Spec](../kiro/specs/00-foundation/requirements.md)
 
 ---
 
