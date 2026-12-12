@@ -36,9 +36,15 @@ export default function Navbar() {
                 <Link to={dashboardPath} className="flex items-center gap-1 text-gray-600 hover:text-orange-500 transition-colors">
                   <LayoutDashboard className="w-4 h-4" /><span className="font-medium">Dashboard</span>
                 </Link>
-                <span className="text-gray-700 font-medium flex items-center gap-1 text-sm">
-                  <User className="w-4 h-4" />{user.firstName || user.email}
-                </span>
+                {user.role === 'CUSTOMER' ? (
+                  <Link to="/profile" className="text-gray-700 hover:text-orange-500 font-medium flex items-center gap-1 text-sm">
+                    <User className="w-4 h-4" />{user.firstName || user.email}
+                  </Link>
+                ) : (
+                  <span className="text-gray-700 font-medium flex items-center gap-1 text-sm">
+                    <User className="w-4 h-4" />{user.firstName || user.email}
+                  </span>
+                )}
                 <button onClick={handleLogout} className="flex items-center gap-1 text-gray-500 hover:text-red-500 transition-colors text-sm">
                   <LogOut className="w-4 h-4" />Logout
                 </button>

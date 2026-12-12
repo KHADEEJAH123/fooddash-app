@@ -44,7 +44,7 @@ services:
     plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
-    startCommand: npx serve dist -l 3000
+    startCommand: npx serve -s dist -l 3000
     envVars:
       - key: VITE_API_URL
         value: https://fooddash-api-03lv.onrender.com

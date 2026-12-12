@@ -49,7 +49,7 @@ async function register({ firstName, lastName, email, password, phone, role = 'C
     await prisma.restaurantAdminProfile.create({ data: { userId: user.id, restaurantId: restaurant.id } });
   }
 
-  void emailService.sendWelcomeEmail(user);
+  await emailService.sendWelcomeEmail(user);
   const accessToken = signAccessToken(user);
   const refreshToken = signRefreshToken(user);
   return { user: sanitizeUser(user), accessToken, refreshToken };

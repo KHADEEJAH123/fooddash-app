@@ -13,6 +13,7 @@ import RestaurantList from './pages/customer/RestaurantList';
 import RestaurantDetail from './pages/customer/RestaurantDetail';
 import Cart from './pages/customer/Cart';
 import Checkout from './pages/customer/Checkout';
+import Profile from './pages/customer/Profile';
 import OrderHistory from './pages/customer/OrderHistory';
 import OrderDetail from './pages/customer/OrderDetail';
 import RestaurantDashboard from './pages/restaurant/Dashboard';
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="/restaurants/:id" element={<Layout><RestaurantDetail /></Layout>} />
             <Route path="/cart" element={<Layout><ProtectedRoute><Cart /></ProtectedRoute></Layout>} />
             <Route path="/checkout" element={<Layout><ProtectedRoute><Checkout /></ProtectedRoute></Layout>} />
+            <Route path="/profile" element={<Layout><ProtectedRoute><Profile /></ProtectedRoute></Layout>} />
             <Route path="/orders" element={<Layout><ProtectedRoute><OrderHistory /></ProtectedRoute></Layout>} />
             <Route path="/orders/:id" element={<Layout><ProtectedRoute><OrderDetail /></ProtectedRoute></Layout>} />
             <Route path="/restaurant" element={<RoleRoute roles={['RESTAURANT_ADMIN']}><Layout><RestaurantDashboard /></Layout></RoleRoute>} />

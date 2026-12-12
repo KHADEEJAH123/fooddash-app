@@ -87,7 +87,7 @@ async function createOrder(userId, { deliveryAddressId, paymentMethod, couponCod
     return o;
   });
 
-  void notifyCustomerOrderStatus(prisma, userId, order, 'PLACED');
+  await notifyCustomerOrderStatus(prisma, userId, order, 'PLACED');
   return order;
 }
 
