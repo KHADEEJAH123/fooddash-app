@@ -1,5 +1,6 @@
 const { defineConfig } = require('@playwright/test');
 const RENDER_API = 'https://fooddash-api-03lv.onrender.com';
+process.env.API_URL = process.env.API_URL || RENDER_API;
 module.exports = defineConfig({
   testDir: './e2e',
   testMatch: '**/*.spec.cjs',

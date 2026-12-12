@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const API = 'http://localhost:5000/api';
+const API = `${process.env.API_URL || 'http://localhost:5000'}/api`;
 
 test.describe('Health & Public Endpoints', () => {
   test('health check returns ok', async ({ request }) => {
